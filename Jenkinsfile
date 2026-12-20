@@ -40,7 +40,7 @@ pipeline {
             steps {
                 script {
                    echo 'seehow docker image...'
-                   sh 'kubectl create deployment nginx-deployment --image=nginx'
+                   sh 'kubectl delete deployment nginx-deployment --image=nginx'
                 }
             }
         }
