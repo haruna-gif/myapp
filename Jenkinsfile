@@ -33,14 +33,12 @@ pipeline {
             }
         }
         stage('Seehow') {
-            environment {
-               AWS_ACCESS_KEY_ID = credentials('Jenkins_aws_access_key_id')
-               AWS_SECRET_ACCESS_KEY = credentials('Jenkins_aws_secret_access_key')
-            }
             steps {
                 script {
                    echo 'seehow docker image...'
-                   sh 'kubectl create deployment nginx-deployment --image=nginx'
+                    withKubeConfig([credentialsId: 'lke-credentials', serverUrl: 'https://a6c48ac0-c793-46e4-9bb6-9a4a8116b339.eu-central-2-gw.linodelke.net']) {
+                       sh 'kubectl create deployment nginx-deployment --image=nginx'
+                   }
                 }
             }
         }
