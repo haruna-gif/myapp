@@ -42,7 +42,7 @@ pipeline {
                 }
             }
         }
-         stage('Deployment') {
+         stage('Deploy') {
             steps {
                 script {
                     def dockerCmd = "bash ./server-cmd.sh"
