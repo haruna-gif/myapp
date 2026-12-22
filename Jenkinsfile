@@ -32,7 +32,7 @@ pipeline {
                 }
             }
         }
-        stage('Seehow') {
+        stage('Deploy to lke') {
             steps {
                 script {
                    echo 'seehow docker image...'
