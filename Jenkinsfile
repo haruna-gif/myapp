@@ -32,7 +32,7 @@ pipeline {
                 }
             }
         }
-        stage('Seehow') {
+        stage('see-on-k8s') {
             steps {
                 script {
                    echo 'seehow docker image...'
